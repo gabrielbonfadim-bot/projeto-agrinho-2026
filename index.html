@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte - Ferramentas e Feira Online</title>
+    <style>
+        /* Cores e Estilos Gerais */
+        :root {
+            --verde-principal: #2E7D32;
+            --verde-claro: #A5D6A7;
+            --marrom-terra: #8D6E63;
+            --background: #F5F5F5;
+            --texto: #333333;
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--texto);
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--verde-claro);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-cta {
+            background-color: var(--marrom-terra);
+            color: var(--branco);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #6d4c41;
+        }
+
+        /* Seções de Produtos */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--verde-principal);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--marrom-terra);
+            margin: 0.5rem auto 0;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-categoria {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--marrom-terra);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-titulo {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--texto);
+        }
+
+        .card-preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--verde-principal);
+            margin-bottom: 1rem;
+        }
+
+        .card-produtor {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-comprar {
+            width: 100%;
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            border: none;
+            padding: 0.7rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #1b5e20;
+        }
+
+        /* Selo Feira Online */
+        .selo-feira {
+            background-color: #FFF3E0;
+            border: 1px solid var(--marrom-terra);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #212121;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        footer p span {
+            color: var(--verde-claro);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Agro<span>Forte</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#ferramentas">Ferramentas</a></li>
+                <li><a href="#feira">Feira Familiar</a></li>
+                <li><a href="#sobre">Sustentabilidade</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Equilíbrio entre Produção e Meio Ambiente</h2>
+        <p>Tecnologia para o grande produtor e canal direto para a agricultura familiar prosperar de forma sustentável.</p>
+        <a href="#feira" class="btn-cta">Visitar Feira Online</a>
+    </section>
+
+    <div class="container">
+        
+        <h2 class="section-title" id="ferramentas">Ferramentas & Utensílios Agrícolas</h2>
+        <div class="grid-produtos">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1615678815958-5910c6811c25?auto=format&fit=crop&w=400&q=80" alt="Enxada Comercial" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Utensílios</div>
+                    <h3 class="card-titulo">Enxada Profissional Forjada</h3>
+                    <div class="card-preco">R$ 89,90</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&w=400&q=80" alt="Kit Irrigação Gota" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Tecnologia / Eco</div>
+                    <h3 class="card-titulo">Kit Irrigação por Gotejamento (Econômico)</h3>
+                    <div class="card-preco">R$ 249,00</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=400&q=80" alt="Pulverizador" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Equipamentos</div>
+                    <h3 class="card-titulo">Pulverizador Costal 20L</h3>
+                    <div class="card-preco">R$ 189,90</div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title" id="feira">Feira Online da Agricultura Familiar</h2>
+        <div class="grid-produtos">
+            
+            <div class="card selo-feira">
+                <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=400&q=80" alt="Tomates Orgânicos" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Orgânicos / Direto do Produtor</div>
+                    <h3 class="card-titulo">Caixa de Tomate Italiano (5kg)</h3>
+                    <div class="card-produtor">🧑‍🌾 Produzido por: Família Silva - Castro/PR</div>
+                    <div class="card-preco">R$ 35,00</div>
+                    <button class="btn-comprar" style="background-color: var(--marrom-terra);">Contatar Produtor</button>
+                </div>
+            </div>
+
+            <div class="card selo-feira">
+                <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=400&q=80" alt="Mel Puro" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Produtos Artesanais</div>
+                    <h3 class="card-titulo">Mel Silvestre Puro Orgânico 1kg</h3>
+                    <div class="card-produtor">🧑‍🌾 Produzido por: Sítio Abelha Verde - Prudentópolis/PR</div>
+                    <div class="card-preco">R$ 45,00</div>
+                    <button class="btn-comprar" style="background-color: var(--marrom-terra);">Contatar Produtor</button>
+                </div>
+            </div>
+
+            <div class="card selo-feira">
+                <img src="https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?auto=format&fit=crop&w=400&q=80" alt="Cesta de Hortaliças" class="card-img">
+                <div class="card-body">
+                    <div class="card-categoria">Cestas Mistas</div>
+                    <h3 class="card-titulo">Cesta Verde Semanal (Verduras Variadas)</h3>
+                    <div class="card-produtor">🧑‍🌾 Produzido por: Cooperativa AgroEcológica - Lapa/PR</div>
+                    <div class="card-preco">R$ 60,00</div>
+                    <button class="btn-comprar" style="background-color: var(--marrom-terra);">Contatar Produtor</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AgroForte. Projeto para o Concurso Agrinho Paraná.</p>
+        <p><span>Futuro Sustentável:</span> Equilíbrio entre produção e meio ambiente.</p>
+    </footer>
+
+</body>
+</html>
